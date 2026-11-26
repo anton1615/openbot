@@ -56,20 +56,13 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Self-hosted: point the mobile app at this host instead of api.openbot.run.
-      - name: Point the app at the self-hosted host
-        working-directory: apps/mobile
-        run: |
-          printf 'EXPO_PUBLIC_OPENBOT_API_URL=%s\n' 'https://instabox-agent.tailb63100.ts.net:8443' > .env.selfhosted
-          cat .env.selfhosted
-
       # Expo inlines EXPO_PUBLIC_* at bundle time, so the variable must be set
       # for the Gradle step as well, not only for prebuild.
       - name: Generate the Android project
         working-directory: apps/mobile
         env:
           EXPO_PUBLIC_OPENBOT_API_URL: https://instabox-agent.tailb63100.ts.net:8443
-        run: bunx expo prebuild --platform android --no-install
+        run: bunx expo prebuild --platform android --no-install --clean
 
       - name: Give Gradle memory
         shell: bash
