@@ -2,8 +2,7 @@ import { isOpenBotTeamApiHostname } from "./validation";
 
 export const OPENBOT_INVITE_ORIGIN = "https://openbot.run";
 export const OPENBOT_INVITE_PATH = "/join";
-export const OPENBOT_CONTROL_PLANE_ORIGIN =
-  process.env.EXPO_PUBLIC_OPENBOT_API_URL ?? "https://api.openbot.run";
+export const OPENBOT_CONTROL_PLANE_ORIGIN = "https://instabox-agent.tailb63100.ts.net:8443";
 
 export const PERMANENT_INVITE_EXPIRES_AT_MS = 8_640_000_000_000_000;
 
