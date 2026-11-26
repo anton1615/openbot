@@ -39,7 +39,8 @@ const storage: ReportStorage = {
 
 let reports: ReportQueue | undefined;
 export function mobileReportQueue(): ReportQueue | undefined {
-  if (reports) return reports;
+  // self-hosted build: no error reports
+  return undefined;
   const clientId = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_ID;
   const clientSecret = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET;
   if (

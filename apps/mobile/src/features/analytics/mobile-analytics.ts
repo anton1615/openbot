@@ -43,6 +43,8 @@ function filterMobilePayload(event: TrackHandlerPayload): boolean {
 }
 
 export const mobileAnalytics = new MobileAnalytics(() => {
+  // self-hosted build: no product analytics client
+  return null;
   const clientId = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_ID;
   const clientSecret = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET;
   if (
