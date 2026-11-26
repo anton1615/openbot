@@ -65,7 +65,11 @@ jobs:
 
       - name: Generate the Android project
         working-directory: apps/mobile
-        run: bunx expo prebuild --platform android --no-install --env-file .env.selfhosted
+        run: |
+          set -a
+          . ./.env.selfhosted
+          set +a
+          bunx expo prebuild --platform android --no-install
 
       - name: Give Gradle memory
         shell: bash
