@@ -63,13 +63,13 @@ jobs:
           printf 'EXPO_PUBLIC_OPENBOT_API_URL=%s\n' 'https://instabox-agent.tailb63100.ts.net:8443' > .env.selfhosted
           cat .env.selfhosted
 
+      # Expo inlines EXPO_PUBLIC_* at bundle time, so the variable must be set
+      # for the Gradle step as well, not only for prebuild.
       - name: Generate the Android project
         working-directory: apps/mobile
-        run: |
-          set -a
-          . ./.env.selfhosted
-          set +a
-          bunx expo prebuild --platform android --no-install
+        env:
+          EXPO_PUBLIC_OPENBOT_API_URL: https://instabox-agent.tailb63100.ts.net:8443
+        run: bunx expo prebuild --platform android --no-install
 
       - name: Give Gradle memory
         shell: bash
@@ -81,6 +81,8 @@ jobs:
 
       - name: Build release APK
         working-directory: apps/mobile/android
+        env:
+          EXPO_PUBLIC_OPENBOT_API_URL: https://instabox-agent.tailb63100.ts.net:8443
         run: |
           ./gradlew --no-daemon :app:assembleRelease
           ls -la app/build/outputs/apk/release/
